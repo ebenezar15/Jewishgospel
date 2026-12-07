@@ -799,6 +799,37 @@ footer { border-top: 1px solid var(--line); }
 }
 :root.calm *, :root.calm *::before, :root.calm *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 .xref{color:var(--accent,inherit);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;font-weight:600}.xref:hover{text-decoration-style:solid}
+.sanct-wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+@media (max-width: 760px) { .sanct-wrap { grid-template-columns: minmax(0, 1fr); } }
+.sanct-svg { width: 100%; height: auto; overflow: visible; }
+.sanct-svg .sz[data-i] { cursor: pointer; }
+.sanct-svg .zf { stroke: var(--line); stroke-width: 1.5; transition: fill .3s var(--ease); }
+.sanct-svg .z0 { fill: color-mix(in oklch, var(--accent) 5%, var(--surface)); }
+.sanct-svg .z1 { fill: color-mix(in oklch, var(--accent) 10%, var(--surface)); }
+.sanct-svg .z2 { fill: color-mix(in oklch, var(--accent) 15%, var(--surface)); }
+.sanct-svg .z3 { fill: color-mix(in oklch, var(--gold) 14%, var(--surface)); }
+.sanct-svg .z4 { fill: color-mix(in oklch, var(--gold) 26%, var(--surface)); }
+.sanct-svg .zl { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.sanct-svg .bldg { fill: none; stroke: var(--fg); stroke-width: 2; opacity: .5; }
+.sanct-svg .it { fill: color-mix(in oklch, var(--fg) 30%, var(--surface)); stroke: var(--fg); stroke-width: 1; }
+.sanct-svg .it.gold { fill: var(--gold); stroke: none; }
+.sanct-svg .loaf { fill: color-mix(in oklch, var(--gold) 40%, var(--surface)); }
+.sanct-svg .it-d { fill: none; stroke: var(--gold); stroke-dasharray: 2 3; }
+.sanct-svg .it-m { fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; }
+.sanct-svg .flame { fill: oklch(85% 0.15 80); animation: twinkle 1.6s ease-in-out infinite alternate; }
+.sanct-svg .flame:nth-of-type(2n) { animation-delay: .5s; }
+.sanct-svg .smoke { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 4 6; animation: dashflow 1.4s linear infinite reverse; opacity: .8; }
+.sanct-svg .veil { stroke: oklch(55% 0.16 25); stroke-width: 5; stroke-linecap: round; }
+.sanct-svg .approach { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 8; animation: dashflow 1.2s linear infinite; pointer-events: none; opacity: .75; }
+.sanct-svg .dir { fill: var(--muted); font: 700 12px var(--font-ui); text-anchor: end; }
+.sanct-svg .szn { fill: var(--fg); font: 800 12px var(--font-ui); text-anchor: middle; dominant-baseline: central; pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+.sanct-svg .sz[aria-pressed="true"] .zf { fill: color-mix(in oklch, var(--gold) 28%, var(--surface)); stroke: var(--gold); stroke-width: 2.5; }
+.sanct-svg .sz[aria-pressed="true"] .it { fill: var(--gold); stroke: var(--fg); }
+.sanct-svg .sz[aria-pressed="true"] .zl, .sanct-svg .sz[aria-pressed="true"] .veil { stroke: var(--gold); stroke-width: 6; }
+.sanct-svg .sz[aria-pressed="true"] .szn { fill: var(--gold); }
+.sanct-svg .sz[aria-pressed="true"] { filter: drop-shadow(0 0 8px color-mix(in oklch, var(--gold) 60%, transparent)); }
+.sanct-svg .sz:focus-visible { outline: none; }
+.sanct-svg .sz:focus-visible .zf, .sanct-svg .sz:focus-visible .it { stroke: var(--accent); stroke-width: 3; }
 </style>
 
 <div class="read-progress" id="readProgress"></div>
@@ -897,7 +928,7 @@ const I18N = {
     mapT: 'Big-picture map', mapD: 'See how every chapter connects, as one flowchart.',
     glT: 'Glossary', glD: 'Plain definitions for every key term in both books.',
     qzT: 'Mixed quiz', qzD: 'Ten random questions drawn from every topic.',
-    tags: { flow: 'Flowchart', compare: 'Two lenses', timeline: 'Timeline', cycle: 'Cycle', tree: 'Mind map', layers: 'Layers', wordroot: 'Word anatomy', lexicon: 'Word list', renderings: 'Translations', interlinear: 'Interlinear', map: 'Map', wheel: 'Calendar', familytree: 'Family tree', pyramid: 'Society', cards: 'Story cards', table: 'Comparison', atlas: 'Atlas', spectrum: 'Spectrum', skeleton: 'Skeleton', constellation: 'Constellation' },
+    tags: { flow: 'Flowchart', compare: 'Two lenses', timeline: 'Timeline', cycle: 'Cycle', tree: 'Mind map', layers: 'Layers', wordroot: 'Word anatomy', lexicon: 'Word list', renderings: 'Translations', interlinear: 'Interlinear', map: 'Map', wheel: 'Calendar', familytree: 'Family tree', pyramid: 'Society', cards: 'Story cards', table: 'Comparison', atlas: 'Atlas', spectrum: 'Spectrum', skeleton: 'Skeleton', constellation: 'Constellation', sanctuary: 'Sanctuary' },
     step: 'STEP', rootL: 'ROOT', bone: 'BONE', bonesTitle: 'The bones of this chapter', bigIdea: 'So the big idea is',
     replay: '↻ Replay', replayAria: 'Replay animation', focusLens: 'Focus Hebrew lens', bothLens: 'Show both lenses',
     studyOf: (n, t) => `Journey 3 · Word study ${n} of ${t}`, studiesBtn: 'Open the word studies', exploreG: 'Explore', journeysG: 'Journeys', levelL: 'Level', streakL: 'day streak', last14: 'Last 14 days', bigQH: 'Big questions',
@@ -947,7 +978,7 @@ const I18N = {
     mapT: 'முழுச் சித்திர வரைபடம்', mapD: 'ஒவ்வொரு அதிகாரமும் எப்படி இணைகிறது என்பதை ஒரே பாய்வுப்படமாகப் பாருங்கள்.',
     glT: 'சொற்களஞ்சியம்', glD: 'இரு புத்தகங்களிலும் உள்ள ஒவ்வொரு முக்கியச் சொல்லுக்கும் எளிய விளக்கம்.',
     qzT: 'கலவை வினாடி வினா', qzD: 'எல்லாத் தலைப்புகளிலிருந்தும் எடுக்கப்பட்ட பத்து கேள்விகள்.',
-    tags: { flow: 'பாய்வுப்படம்', compare: 'இரு கண்ணோட்டங்கள்', timeline: 'காலவரிசை', cycle: 'சுழற்சி', tree: 'மன வரைபடம்', layers: 'அடுக்குகள்', wordroot: 'சொல்லின் அமைப்பு', lexicon: 'சொற்பட்டியல்', renderings: 'மொழிபெயர்ப்புகள்', interlinear: 'வரிக்குவரி', map: 'வரைபடம்', wheel: 'நாட்காட்டி', familytree: 'குடும்ப மரம்', pyramid: 'சமூக அடுக்கு', cards: 'கதை அட்டைகள்', table: 'ஒப்பீடு', atlas: 'நில வரைபடம்', spectrum: 'அளவுகோல்', skeleton: 'எலும்புக்கூடு', constellation: 'நட்சத்திரக் கூட்டம்' },
+    tags: { flow: 'பாய்வுப்படம்', compare: 'இரு கண்ணோட்டங்கள்', timeline: 'காலவரிசை', cycle: 'சுழற்சி', tree: 'மன வரைபடம்', layers: 'அடுக்குகள்', wordroot: 'சொல்லின் அமைப்பு', lexicon: 'சொற்பட்டியல்', renderings: 'மொழிபெயர்ப்புகள்', interlinear: 'வரிக்குவரி', map: 'வரைபடம்', wheel: 'நாட்காட்டி', familytree: 'குடும்ப மரம்', pyramid: 'சமூக அடுக்கு', cards: 'கதை அட்டைகள்', table: 'ஒப்பீடு', atlas: 'நில வரைபடம்', spectrum: 'அளவுகோல்', skeleton: 'எலும்புக்கூடு', constellation: 'நட்சத்திரக் கூட்டம்', sanctuary: 'பரிசுத்த ஸ்தலம்' },
     step: 'படி', rootL: 'வேர்', bone: 'எலும்பு', bonesTitle: 'இந்த அதிகாரத்தின் எலும்புகள்', bigIdea: 'ஆகவே முக்கியக் கருத்து',
     replay: '↻ மீண்டும்', replayAria: 'அசைவூட்டத்தை மீண்டும் காட்டு', focusLens: 'எபிரெயக் கண்ணோட்டம் மட்டும்', bothLens: 'இரண்டையும் காட்டு',
     studyOf: (n, t) => `பயணம் 3 · சொல் ஆய்வு ${n} / ${t}`, studiesBtn: 'சொல் ஆய்வுகளைத் திறங்கள்', exploreG: 'ஆராயுங்கள்', journeysG: 'பயணங்கள்', levelL: 'நிலை', streakL: 'தொடர் நாட்கள்', last14: 'கடந்த 14 நாட்கள்', bigQH: 'பெரிய கேள்விகள்',
@@ -1073,6 +1104,7 @@ const PLACES = {
 };
 const MAP_W = 625, MAP_H = 1060;
 const WHEEL_DATA = [];
+const SANCT_DATA = [];
 const px = (lat, lon) => [(lon - 34.2) * 338, (33.65 - lat) * 400];
 const pts = a => a.map(([la, lo]) => px(la, lo).map(v => v.toFixed(1)).join(',')).join(' ');
 const COAST = [[33.65, 35.4], [33.56, 35.37], [33.4, 35.25], [33.27, 35.19], [33.1, 35.1], [32.93, 35.07], [32.83, 34.98], [32.73, 34.95], [32.61, 34.92], [32.5, 34.89], [32.33, 34.85], [32.1, 34.78], [32.05, 34.75], [31.8, 34.64], [31.67, 34.55], [31.52, 34.44], [31.35, 34.3], [31.0, 34.2]];
@@ -1184,6 +1216,26 @@ const R = {
       <circle class="hub" cx="160" cy="160" r="52"/>${(() => { const w = String(d.center || '').split(' '), h = Math.ceil(w.length / 2), ln = w.length > 2 ? [w.slice(0, h).join(' '), w.slice(h).join(' ')] : [w.join(' ')]; return ln.map((l, i) => `<text class="hubt" x="160" y="${164 + (i - (ln.length - 1) / 2) * 16}">${esc(l)}</text>`).join(''); })()}</svg>
       <div><div class="wheel-detail" aria-live="polite"></div><div class="wheel-dots" style="margin-top:10px">${d.items.map((it, i) => `<button data-i="${i}" aria-pressed="${i === 0}">${i + 1}. ${esc(plain(it.t))}</button>`).join('')}</div></div>
       </div>`.replace('<div class="wheel-wrap">', `<div class="wheel-wrap" data-w="${WHEEL_DATA.push(d.items) - 1}">`); },
+  sanctuary: d => { const items = d.items || [], idx = {}; items.forEach((it, i) => { idx[it.id] = i; });
+    const g = (id, inner, lbl) => { const i = idx[id]; return i === undefined ? `<g class="sz off">${inner}</g>` : `<g class="sz" data-i="${i}" role="button" tabindex="0" aria-pressed="${i === 0}" aria-label="${esc(plain(items[i].t))}">${inner}${lbl ? `<text class="szn" x="${lbl[0]}" y="${lbl[1]}">${i + 1}</text>` : ''}</g>`; };
+    const svg = `<svg class="sanct-svg" viewBox="0 0 600 340" role="img" aria-label="${esc(d.title || '')}">
+      ${g('gentiles', `<rect class="zf z0" x="6" y="6" width="588" height="328" rx="14"/>`, [30, 34])}
+      ${g('soreg', `<rect class="zl" x="44" y="36" width="512" height="268" rx="10"/>`, [530, 62])}
+      ${g('women', `<rect class="zf z1" x="440" y="70" width="104" height="200" rx="6"/>`, [520, 96])}
+      ${g('court', `<rect class="zf z2" x="78" y="70" width="356" height="200" rx="6"/>`, [100, 96])}
+      ${g('altar', `<rect class="it" x="356" y="146" width="48" height="48" rx="4"/><path class="it-d" d="M362 152h36v36h-36z"/>`, [380, 216])}
+      ${g('laver', `<circle class="it" cx="330" cy="112" r="13"/>`, [330, 90])}
+      <rect class="bldg" x="104" y="116" width="196" height="108" rx="3"/>
+      ${g('holyplace', `<rect class="zf z3" x="172" y="120" width="124" height="100"/>`, [282, 140])}
+      ${g('holiest', `<rect class="zf z4" x="108" y="120" width="60" height="100"/>`, [120, 140])}
+      ${g('ark', `<rect class="it gold" x="124" y="160" width="28" height="20" rx="2"/>`, [138, 198])}
+      ${g('veil', `<line class="veil" x1="170" y1="118" x2="170" y2="222"/>`, [170, 108])}
+      ${g('incense', `<rect class="it gold" x="182" y="163" width="14" height="14" rx="2"/><path class="smoke" d="M189 160c-6-6 6-10 0-16s6-10 0-16"/>`, [189, 196])}
+      ${g('table', `<rect class="it gold" x="218" y="128" width="40" height="18" rx="2"/>${[0, 1, 2, 3, 4, 5].map(k => `<circle class="loaf" cx="${223 + k * 6}" cy="137" r="2.2"/>`).join('')}`, [238, 160])}
+      ${g('menorah', `<path class="it-m" d="M238 212v-22M226 190a12 12 0 0 0 24 0M220 190a18 18 0 0 0 36 0M232 190a6 6 0 0 0 12 0"/>${[220, 226, 232, 238, 244, 250, 256].map(x => `<circle class="flame" cx="${x}" cy="188" r="2.4"/>`).join('')}`, [266, 212])}
+      <path class="approach" d="M590 170H140"/>
+      <text class="dir" x="584" y="190">E</text></svg>`;
+    return `<div class="sanct-wrap" data-s="${SANCT_DATA.push(items) - 1}">${svg}<div><div class="wheel-detail sanct-detail" aria-live="polite"></div><div class="wheel-dots" style="margin-top:10px">${items.map((it, i) => `<button data-i="${i}" aria-pressed="${i === 0}">${i + 1}. ${esc(plain(it.t))}</button>`).join('')}</div></div></div>`; },
   familytree: d => { const kids = {}; d.people.forEach(p => { (kids[p.parent ?? ''] = kids[p.parent ?? ''] || []).push(p); }); let k = 0;
     const node = p => `<li><div class="ft-node" style="--i:${k++}"><b>${md(p.t)}</b>${p.d ? `<small>${md(p.d)}</small>` : ''}</div>${kids[p.id]?.length ? `<ul>${kids[p.id].map(node).join('')}</ul>` : ''}</li>`;
     return `<ul class="ft">${(kids[''] || []).map(node).join('')}</ul>`; },
@@ -1217,6 +1269,14 @@ function wireDiagrams(scope) {
     const sel = i => { $$('.pin', m).forEach(g => g.setAttribute('aria-pressed', g.dataset.i == i)); $$('.place-list li', m).forEach(li => { const on = li.dataset.i == i; li.classList.toggle('on', on); if (on) li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }); };
     m.addEventListener('click', e => { if (e.target.closest('a')) return; const el = e.target.closest('[data-i]'); if (el) sel(el.dataset.i); });
     m.addEventListener('keydown', e => { const el = e.target.closest('.pin'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); sel(el.dataset.i); } });
+  });
+  $$('.sanct-wrap', scope).forEach(w => {
+    const items = SANCT_DATA[+w.dataset.s] || [], det = $('.sanct-detail', w);
+    const sel = i => { const it = items[i]; if (!it) return; $$('[data-i]', w).forEach(g => g.setAttribute('aria-pressed', g.dataset.i == i));
+      det.innerHTML = `${it.who ? `<small>${esc(it.who)}</small>` : ''}<h4>${md(it.t)}</h4>${it.d ? `<p>${md(it.d)}</p>` : ''}${it.nt ? `<div class="nt">${md(it.nt)}</div>` : ''}`; };
+    w.addEventListener('click', e => { const el = e.target.closest('[data-i]'); if (el) sel(+el.dataset.i); });
+    w.addEventListener('keydown', e => { const el = e.target.closest('.sz[data-i]'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); sel(+el.dataset.i); } });
+    sel(0);
   });
   $$('.wheel-wrap', scope).forEach(w => {
     const items = WHEEL_DATA[+w.dataset.w] || [], det = $('.wheel-detail', w);
